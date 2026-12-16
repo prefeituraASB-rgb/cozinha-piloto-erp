@@ -1,13 +1,20 @@
 {
   "name": "cozinha-piloto-erp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js",
+    "admin": "node scripts/admin.mjs",
+    "test:integration": "node tests/integration.mjs",
+    "restore": "node scripts/restore.mjs"
   },
   "dependencies": {
     "express": "^4.19.2",
     "mongoose": "^8.6.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

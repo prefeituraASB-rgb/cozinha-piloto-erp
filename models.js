@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+const {Schema}=mongoose;
+const id=Schema.Types.ObjectId;
+const model=(name,fields,collection)=>mongoose.model(name,new Schema(fields,{timestamps:true,collection}));
+export const Usuario=model('Usuario',{nome:String,cpf:String,cpf_normalizado:String,perfil:String,senha:{type:String,select:false},ativo:{type:Boolean,default:true},mustChange:{type:Boolean,default:false}},'usuarios');
+export const Produto=model('Produto',{nome_produto:String,nome_normalizado:String,categoria_item:String,metrica_base:String,estoque_minimo:Number,ativo:{type:Boolean,default:true}},'produtos');
+export const Entrada=model('Entrada',{produto_id:{type:id,ref:'Produto'},nome_produto_snapshot:String,quantidade_inicial:Number,quantidade_atual:Number,tipo_documento:String,numero_documento:String,estoque_minimo:Number,data_validade:Date,numero_lote:String,usuario_responsavel:String,usuario_id:id,fornecedor:String},'entradas');
+export const Saida=model('Saida',{entrada_lote_id:id,nome_produto:String,quantidade_retirada:Number,tipo_saida:String,nome_cardapio:String,local_envio_destino:String,numero_lote_origem:String,usuario_responsavel:String,usuario_id:id},'saidas');
+export const Quebra=model('Quebra',{entrada_lote_id:id,nome_produto:String,numero_lote:String,quantidade_danificada:Number,motivo_justificado:String,usuario_responsavel:String,usuario_id:id},'quebras');
+export const Destino=model('Destino',{nome_local:String},'destinos');
+export const Auditoria=model('Auditoria',{operacao:String,usuario_id:id,usuario:String,produto_id:id,lote_id:id,antes:Number,depois:Number,quantidade:Number,detalhes:String,fingerprint:String,chave:{type:String,unique:true,sparse:true}},'auditorias');
+export const Sessao=model('Sessao',{token:{type:String,unique:true},usuario_id:id,vence:{type:Date,index:{expires:0}}},'sessoes_erp');

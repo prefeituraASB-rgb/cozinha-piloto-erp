@@ -1,0 +1,31 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> cozinha-piloto-erp@1.0.1 test
+> node --test tests/*.test.js
+
+✔ baixa de 20 em saldo 100 resulta em 80 (0.799276ms)
+✔ perda reduz estoque (0.096815ms)
+✔ impede saldo negativo (0.322202ms)
+✔ não aceita quantidade zero em saída (0.083826ms)
+✔ não aceita quantidade negativa (0.102864ms)
+✔ rejeita valores vazios, NaN e infinito (0.126279ms)
+✔ inventário define saldo contado inclusive zero (0.078808ms)
+✔ precisão decimal (0.081432ms)
+✔ rejeita precisão acima de quatro casas (3.340007ms)
+✔ validade: data impossível é rejeitada (0.580118ms)
+✔ identifica vencimento no fuso municipal (14.118782ms)
+✔ normalização de catálogo (0.176995ms)
+✔ CPF formatado e simples são equivalentes (0.056394ms)
+✔ senha armazenada com salt e resistência a tentativa inválida (877.570356ms)
+✔ senha curta rejeitada (0.379438ms)
+✔ CSV não executa fórmulas originadas em campos (0.237165ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 996.91211
+9 telas renderizadas em DOM simulado; envio de saída simulado; nenhum erro JS capturado. Sem validação visual em navegador real.
+Verificação sintática concluída; teste MongoDB real não executado (restrição local do processo mongod).
